@@ -1,8 +1,9 @@
 'use client';
 
-import { Terminal, Bug, Bot } from 'lucide-react';
+import { Terminal, Bug, Bot, Wand2 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import AiDebugger from '@/components/ai-debugger';
+import AiAppCreator from '@/components/ai-app-creator';
 
 const TerminalTab = () => (
   <div className="h-full bg-black font-code text-sm text-white p-4">
@@ -48,6 +49,10 @@ export default function StatusPanel() {
             <Bot className="h-4 w-4" />
             AI Debugger
           </TabsTrigger>
+          <TabsTrigger value="ai-creator" className="gap-2 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-background data-[state=active]:shadow-none">
+            <Wand2 className="h-4 w-4" />
+            AI Creator
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="terminal" className="flex-1 mt-0 overflow-y-auto">
             <TerminalTab />
@@ -57,6 +62,9 @@ export default function StatusPanel() {
         </TabsContent>
         <TabsContent value="ai-debugger" className="flex-1 mt-0 overflow-y-auto">
             <AiDebugger />
+        </TabsContent>
+        <TabsContent value="ai-creator" className="flex-1 mt-0 overflow-y-auto">
+            <AiAppCreator />
         </TabsContent>
       </Tabs>
     </div>
